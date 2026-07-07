@@ -1,0 +1,397 @@
+/* ========================================================
+   IPSHITA'S BIRTHDAY PARTY — INVITATION
+   Palette: deep monochrome red on textured off-white paper
+   ======================================================== */
+
+:root {
+  /* Color */
+  --color-paper: #f7f1e6;
+  --color-paper-deep: #efe6d4;
+  --color-red: #8f1717;
+  --color-red-strong: #6e0f0f;
+  --color-red-soft: #b23a3a;
+  --color-ink: #2a1414;
+  --color-gold: #a9895b;
+
+  /* Type */
+  --font-caps: "Cinzel", "Times New Roman", serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-script: "Alex Brush", "Brush Script MT", cursive;
+
+  /* Layout */
+  --card-max-width: 620px;
+  --frame-gap: 14px;
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(0,0,0,0.035) 0, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(0,0,0,0.035) 0, transparent 45%),
+    repeating-radial-gradient(circle at center, rgba(120,90,60,0.05) 0, rgba(120,90,60,0.05) 1px, transparent 2px, transparent 3px);
+  background-size: cover, cover, 5px 5px;
+}
+
+/* ---------- Stage & Card ---------- */
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 56px) clamp(14px, 4vw, 40px);
+}
+
+.invitation-card {
+  position: relative;
+  width: 100%;
+  max-width: var(--card-max-width);
+  padding: 34px;
+  background:
+    radial-gradient(circle at 30% 10%, rgba(255,255,255,0.5), transparent 55%),
+    var(--color-paper);
+  box-shadow:
+    0 2px 6px rgba(60, 20, 10, 0.08),
+    0 30px 60px -20px rgba(60, 20, 10, 0.28);
+  opacity: 0;
+  transform: translateY(18px) scale(0.99);
+  animation: card-in 0.9s var(--ease-elegant) forwards;
+}
+
+@keyframes card-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Ornate frame ---------- */
+
+/* Ring of fine engraved hatching sits under the two hairlines; a paper-
+   colored cover recolors the center so the hatch only reads as a band. */
+.frame-band {
+  position: absolute;
+  inset: 10px;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(143, 23, 23, 0.4) 0,
+    rgba(143, 23, 23, 0.4) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.6;
+}
+
+.frame-center-cover {
+  position: absolute;
+  inset: calc(10px + var(--frame-gap));
+  z-index: 1;
+  pointer-events: none;
+  background: var(--color-paper);
+}
+
+.frame-outer,
+.frame-inner {
+  position: absolute;
+  border: 1.5px solid var(--color-red);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.frame-outer {
+  inset: 10px;
+}
+
+.frame-inner {
+  inset: calc(10px + var(--frame-gap));
+  border-width: 1px;
+}
+
+.corner {
+  position: absolute;
+  z-index: 2;
+  width: clamp(48px, 10vw, 74px);
+  height: clamp(48px, 10vw, 74px);
+  color: var(--color-red);
+  opacity: 0.9;
+}
+
+.corner--tl { top: 6px; left: 6px; }
+.corner--tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.corner--bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.corner--br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+/* ---------- Content ---------- */
+
+.card-content {
+  position: relative;
+  z-index: 3;
+  padding: 40px 20px 34px;
+  text-align: center;
+}
+
+.glass-icon {
+  color: var(--color-red);
+  margin: 0 auto 14px;
+  width: 56px;
+}
+
+.glass-icon .sparkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.float {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--font-caps);
+  font-size: clamp(11px, 2vw, 13px);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-red-strong);
+}
+
+.host-name {
+  margin: 0 0 6px;
+  font-family: var(--font-caps);
+  font-size: clamp(26px, 5.5vw, 36px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  font-weight: 500;
+}
+
+.mini-divider {
+  width: 130px;
+  height: 16px;
+  color: var(--color-red);
+  margin: 10px auto;
+  opacity: 0.85;
+}
+
+.script-heading {
+  margin: 2px 0 18px;
+  line-height: 0.92;
+  color: var(--color-red);
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+.script-heading .line--1 {
+  display: block;
+  font-size: clamp(58px, 14vw, 96px);
+}
+
+.script-heading .line--2 {
+  display: block;
+  font-size: clamp(44px, 10.5vw, 72px);
+  margin-top: -0.12em;
+}
+
+.datetime {
+  font-family: var(--font-caps);
+  font-size: clamp(12px, 2.2vw, 14px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: 26px;
+}
+
+.datetime .dot {
+  color: var(--color-red);
+  margin: 0 10px;
+}
+
+/* ---------- Countdown ---------- */
+
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.6vw, 20px);
+  margin: 0 auto 28px;
+  flex-wrap: wrap;
+}
+
+.countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 58px;
+}
+
+.countdown__value {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(26px, 6vw, 38px);
+  color: var(--color-red);
+  line-height: 1;
+  transition: opacity 0.2s ease;
+}
+
+.countdown__label {
+  margin-top: 6px;
+  font-family: var(--font-caps);
+  font-size: clamp(8.5px, 1.6vw, 10px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-red-strong);
+}
+
+.countdown__sep {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 4vw, 28px);
+  color: var(--color-gold);
+  opacity: 0.7;
+  transform: translateY(-6px);
+}
+
+/* ---------- Venue ---------- */
+
+.venue {
+  margin-bottom: 30px;
+}
+
+.venue__label {
+  margin: 0 0 8px;
+  font-family: var(--font-caps);
+  font-size: clamp(10px, 1.8vw, 11px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-red-strong);
+}
+
+.venue__name {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(19px, 3.6vw, 22px);
+  color: var(--color-ink);
+}
+
+.venue__address {
+  margin: 0 0 8px;
+  font-size: clamp(13.5px, 2.4vw, 15px);
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.venue__metro {
+  margin: 0;
+  font-family: var(--font-caps);
+  font-size: clamp(9.5px, 1.7vw, 10.5px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-red-soft);
+}
+
+/* ---------- Button ---------- */
+
+.directions-btn {
+  display: inline-block;
+  padding: 13px 34px;
+  font-family: var(--font-caps);
+  font-size: clamp(11px, 2vw, 12.5px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-red);
+  border: 1.4px solid var(--color-red);
+  background: transparent;
+  transition: background-color 0.35s var(--ease-elegant),
+              color 0.35s var(--ease-elegant),
+              box-shadow 0.35s var(--ease-elegant),
+              transform 0.25s var(--ease-elegant);
+}
+
+.directions-btn:hover,
+.directions-btn:focus-visible {
+  background-color: var(--color-red);
+  color: var(--color-paper);
+  box-shadow: 0 10px 26px -10px rgba(110, 15, 15, 0.55);
+  transform: translateY(-2px);
+}
+
+.directions-btn:active {
+  transform: translateY(0);
+}
+
+.directions-btn:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Fade-in staggering ---------- */
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fade-up 0.8s var(--ease-elegant) forwards;
+  animation-delay: calc(var(--d, 0) * 0.12s + 0.3s);
+}
+
+@keyframes fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+  .invitation-card {
+    padding: 22px;
+  }
+  .card-content {
+    padding: 30px 8px 26px;
+  }
+  .countdown {
+    gap: 8px;
+  }
+  .countdown__unit {
+    min-width: 50px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-card,
+  .fade-up,
+  .float,
+  .glass-icon .sparkle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
